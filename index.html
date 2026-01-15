@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicaciones Prácticas de la Inteligencia Artificial en la vida cotidiana</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --accent: #00d4ff;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            margin: 0; 
+            background-color: var(--bg); 
+            color: var(--secondary);
+        }
+        #pantalla-bienvenida {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            transition: opacity 0.5s ease;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+        input {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            width: 250px;
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+        .banner-container {
+            width: 100%;
+            height: 60px;
+            background: var(--primary);
+            overflow: hidden;
+            position: relative;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .banner-text {
+            position: absolute;
+            white-space: nowrap;
+            line-height: 60px;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: moveBanner 20s linear infinite;
+        }
+        @keyframes moveBanner {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        } 
+        nav {
+            background: var(--card-bg);
+            padding: 0;
+            display: none;
+            justify-content: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 20px 30px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #64748b;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        nav button.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        .main-content { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .seccion { display: none; }
+        .seccion.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+        .card-body { padding: 20px; }
+
+        .juego-wrapper {
+            margin-bottom: 80px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        iframe { border-radius: 12px; max-width: 100%; border: 1px solid #eee; }
+
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-bienvenida">
+        <div class="login-card">
+            <h1>Bienvenido a un enfoque educativo para estudiantes de Bachillerato sobre la IA</h1>
+            <p>Introduce tu nombre para comenzar</p>
+            <input type="text" id="userInput" placeholder="Nombre..." onkeypress="handleLogin(event)">
+            <p id="timerText" style="display:none; margin-top:20px;">
+                Hola <b id="userName"></b>, iniciando en <span id="countdown">6</span>s...
+            </p>
+        </div>
+    </div>
+
+    <div class="banner-container" id="globalBanner">
+        <div class="banner-text">MUNDO ARTIFICIAL • ESTUDIANTES CON FUTURO • APRENDIZAJE • INNOVACIÓN 2026 •Y RAPIDOS ANTE TODO </div>
+    </div>
+
+    <nav id="globalNav">
+        <button class="nav-btn active" onclick="tab('inicio', this)">Inicio</button>
+        <button class="nav-btn" onclick="tab('galeria', this)">Galería IA</button>
+        <button class="nav-btn" onclick="tab('recursos', this)">Recursos</button>
+    </nav>
+
+    <div class="main-content">
+        
+        <section id="inicio" class="seccion">
+            <h2>Bienvenidos a la Era Digital</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Breve resumen ejecutivo</h3>
+                        <p>La inteligencia artificial ha revolucionado la educación en todo el mundo, y su impacto en el desempeño académico de los estudiantes de bachillerato es un tema que ha generado gran interés en la comunidad científica, es importante analizar cómo la IA se está integrando en los sistemas educativos para mejorar la eficiencia y la efectividad del aprendizaje. A nivel internacional, estudios han demostrado que la IA puede ser una herramienta efectiva para personalizar el aprendizaje y mejorar el rendimiento académico de los estudiantes.  El uso de sistemas de aprendizaje basados en IA mejoró significativamente el desempeño académico de los estudiantes de educación secundaria en Estados Unidos. Sin embargo, estos resultados no son universales y pueden variar según el contexto y la implementación de la IA en los sistemas educativos. Un estudio publicado en la revista “Journal of Educational Computing Research" encontró que el uso de sistemas de aprendizaje basados en IA mejoró significativamente el desempeño académico de los estudiantes de educación secundaria. Este estudio sugiere que la IA puede ser una herramienta efectiva para mejorar el aprendizaje en contextos educativos con recursos limitados (Salas & Yang, 2022). </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Tecnologías MAS USADAS</h3>
+                        <p>Las tecnologías de IA más usadas incluyen asistentes de voz (Siri, Alexa), generadores de texto (ChatGPT, Claude), creadores de imágenes (Midjourney, DALL-E), herramientas de productividad (Microsoft Copilot) y plataformas de búsqueda inteligente (Perplexity), todas impulsadas por modelos de lenguaje grandes (LLMs) y aprendizaje profundo para automatizar tareas, personalizar experiencias y crear contenido en el día a día y en sectores profesionales. </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="seccion">
+            <h2>IMAGENES Y VIDEOS SOBRE LA IA</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src=c:\Users\gisra\Downloads\Gemini_Generated_Image_h7zlvdh7zlvdh7zl.png c:\Users\gisra\Downloads\ExampleNOSCORMes.zip alt="Imagen 1" style="width: 200px; height: 150px; object-fit: contain; background-color: #f0f0f0;">
+                    <div class="card-body"><p>Arte conceptual generado por Gemini</p></div>
+                </div>
+                <div class="card">
+                    <img src="c:\Users\gisra\Downloads\Gemini_Generated_Image_c9c8dsc9c8dsc9c8.png" alt="Imagen 2" style="width: 200px; height: 150px; object-fit: contain; background-color: #f0f0f0;">
+                    <div class="card-body"><p>Diseño de interfaz futurista</p></div>
+                </div>
+                <div class="card">
+                    <video controls width="100%">
+                        <source src="c:\Users\gisra\Downloads\watermarked-2bf3e167-818c-4ee8-9bdd-fadf984456e0.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-body"><h3>Video IA 1</h3></div>
+                </div>
+                <div class="card">
+                    <video controls width="100%">
+                        <source src="c:\Users\gisra\Downloads\Vídeo sin título ‐ Hecho con Clipchamp.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-body"><h3>Video explicativo del proyecto 2</h3></div>
+                </div>
+                <div class="card">
+                    <video controls width="100%">
+                        <source src="c:\Users\gisra\Videos\Captures\Presentación de PowerPoint - [Presentación5] 2026-01-14 20-09-23.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-body"><h3>Video avances de la IA</h3></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recursos" class="seccion">
+            <h2>Recursos Educativos e Interactivos</h2>
+            
+            <div class="juego-wrapper">
+                <h3>1. Hitos de la Inteligencia Artificial</h3>
+                <iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/27369706-hitos_de_la_inteligencia_artificial.html"></iframe>
+            </div>
+
+            <div class="juego-wrapper">
+                <h3>2. Desafío de Lógica IA</h3>
+                <div style="width:795px; height:550px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; border:2px dashed #cbd5e1;">
+                    <p><iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/27370048-desventajas_de_la_inteligencia_artificial.html"></iframe></p>
+                </div>
+            </div>
+
+            <div class="juego-wrapper">
+                <h3>3. Trivia Tecnológica</h3>
+                <div style="width:795px; height:550px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; border:2px dashed #cbd5e1;">
+                    <p><iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/27369791-sopa_de_letras_inteligencia_artificial_y_estudiantes.html"></iframe></p>
+                </div>
+            </div>
+
+            <div class="juego-wrapper">
+                <h3>4. Sopa de Letras Digital</h3>
+                <div style="width:795px; height:550px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; border:2px dashed #cbd5e1;">
+                    <p><iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/27370109-desafio_ventajas_de_la_ia.html"></iframe></p>
+                </div>
+            </div>
+
+            <div class="juego-wrapper">
+                <h3>5. Crucigrama IA</h3>
+                <div style="width:795px; height:550px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; border:2px dashed #cbd5e1;">
+                    <p><iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/27372658-froggi_sabio.html"></iframe></p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            if(e.key === 'Enter' && e.target.value !== "") {
+                const name = e.target.value;
+                document.getElementById('userName').innerText = name;
+                document.getElementById('timerText').style.display = 'block';
+                
+                let count = 6;
+                const timer = setInterval(() => {
+                    count--;
+                    document.getElementById('countdown').innerText = count;
+                    if(count <= 0) {
+                        clearInterval(timer);
+                        document.getElementById('pantalla-bienvenida').style.display = 'none';
+                        document.getElementById('globalBanner').style.display = 'block';
+                        document.getElementById('globalNav').style.display = 'flex';
+                        tab('inicio', document.querySelector('.nav-btn'));
+                    }
+                }, 1000);
+            }
+        }
+
+        function tab(id, btn) {
+            document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
